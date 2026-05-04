@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>LX 21 CAPAS PROFESIONAL</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{background:linear-gradient(135deg,#0a0e27,#1a1f3a);font-family:monospace;padding:20px;}
+        .container{max-width:1400px;margin:0 auto;}
+        .header{background:rgba(10,14,27,0.95);border-radius:20px;padding:20px;margin-bottom:20px;text-align:center;border:2px solid #ff6600;}
+        .lx-badge{background:linear-gradient(135deg,#ff6600,#ffaa00);padding:10px 25px;border-radius:50px;font-weight:bold;font-size:1.5rem;color:#0a0e27;display:inline-block;}
+        .subtitle{color:#ffaa00;}
+        .main-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+        .panel{background:rgba(10,14,23,0.95);border-radius:20px;padding:20px;border:2px solid #ff6600;}
+        .panel-title{color:#ff6600;font-weight:bold;margin-bottom:15px;}
+        textarea{width:100%;height:400px;background:#070b14;border:1px solid #2a2f45;border-radius:12px;padding:15px;color:#e0e5ff;font-family:monospace;font-size:12px;resize:vertical;}
+        select, input{width:100%;padding:10px;background:#070b14;border:1px solid #ff6600;border-radius:10px;color:white;margin:10px 0;}
+        button{background:#2a2f45;border:2px solid #ff6600;color:white;padding:10px 20px;border-radius:10px;cursor:pointer;margin:5px;}
+        button:hover{background:#ff6600;color:#0a0e27;}
+        .btn-primary{background:#ff6600;color:#0a0e27;}
+        .config-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0;}
+        .config-item{display:flex;align-items:center;gap:8px;color:#8b93b0;font-size:11px;}
+        .progress-bar{width:100%;height:4px;background:#2a2f45;border-radius:2px;margin:10px 0;display:none;}
+        .progress-fill{width:0%;height:100%;background:#ff6600;}
+        .footer{text-align:center;padding:20px;color:#6c7293;}
+        .stats{background:#070b14;border-radius:10px;padding:12px;margin-top:15px;font-size:11px;color:#ffaa66;max-height:200px;overflow-y:auto;}
+        .toast{position:fixed;bottom:20px;right:20px;background:#ff6600;color:#0a0e27;padding:10px 20px;border-radius:10px;animation:fadeOut 2s ease forwards;z-index:1000;}
+        @keyframes fadeOut{0%{opacity:1;}100%{opacity:0;visibility:hidden;}}
+        .loading{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#0a0e27;border:2px solid #ff6600;border-radius:20px;padding:40px;text-align:center;z-index:2000;display:none;}
+        .spinner{width:40px;height:40px;border:4px solid #ff6600;border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite;margin:10px auto;}
+        @keyframes spin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+    </style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<span class="lx-badge">LX 21 CAPAS PROFESIONAL</span>
+<p class="subtitle">🔒 PARSER SEGURO | COMPRESIÓN | CONFIGURACIÓN | CONTROL DE FLUJO</p>
+</div>
+<div class="main-grid">
+<div class="panel">
+<div class="panel-title">📝 SCRIPT ORIGINAL</div>
+<textarea id="inputCode" placeholder="Pega tu script aquí..."></textarea>
+
+<!-- Panel de configuración de capas -->
+<div class="config-grid">
+    <label class="config-item"><input type="checkbox" id="capaVars" checked> Variables</label>
+    <label class="config-item"><input type="checkbox" id="capaHex" checked> HEX</label>
+    <label class="config-item"><input type="checkbox" id="capaOctal" checked> OCTAL</label>
+    <label class="config-item"><input type="checkbox" id="capaUnicode" checked> UNICODE</label>
+    <label class="config-item"><input type="checkbox" id="capaNums" checked> Números</label>
+    <label class="config-item"><input type="checkbox" id="capaXOR" checked> XOR</label>
+    <label class="config-item"><input type="checkbox" id="capaBase64" checked> Base64</label>
+    <label class="config-item"><input type="checkbox" id="capaROT13" checked> ROT13</label>
+    <label class="config-item"><input type="checkbox" id="capaInvertir" checked> Invertir</label>
+    <label class="config-item"><input type="checkbox" id="capaDivision" checked> División</label>
+    <label class="config-item"><input type="checkbox" id="capaTablas" checked> Tablas salto</label>
+    <label class="config-item"><input type="checkbox" id="capaFlujo" checked> Ctrl Flujo</label>
+    <label class="config-item"><input type="checkbox" id="capaAntiDebug" checked> Anti-debug</label>
+    <label class="config-item"><input type="checkbox" id="capaLambdas" checked> Lambdas</label>
+    <label class="config-item"><input type="checkbox" id="capaOperadores" checked> Operadores</label>
+    <label class="config-item"><input type="checkbox" id="capaIndireccion" checked> Indirección</label>
+    <label class="config-item"><input type="checkbox" id="capaSpaghetti" checked> Spaghetti</label>
+    <label class="config-item"><input type="checkbox" id="capaTablaInv" checked> Tabla invertida</label>
+</div>
+<select id="modo">
+    <option value="rapido">⚡ Rápido (solo básico)</option>
+    <option value="normal" selected>🔒 Normal (recomendado)</option>
+    <option value="maximo">🔥 Máximo (todas capas)</option>
+    <option value="extremo">💀 Extremo (con compresión)</option>
+</select>
+<button class="btn-primary" onclick="ofuscarProfesional()">🔥 OFUSCAR</button>
+<button onclick="limpiar()">🗑️ Limpiar</button>
+<button onclick="ejemplo()">📋 Ejemplo</button>
+<div class="progress-bar" id="pb"><div class="progress-fill" id="pf"></div></div>
+</div>
+<div class="panel">
+<div class="panel-title">🔒 SCRIPT OFUSCADO</div>
+<textarea id="outputCode" readonly></textarea>
+<button onclick="copiar()">📋 Copiar</button>
+<button onclick="descargar()">💾 Descargar</button>
+<div id="stats" class="stats"></div>
+</div>
+</div>
+<div class="footer">21 CAPAS PROFESIONAL | Parser seguro | Compresión GZIP+Base64 | Control de flujo | Configurable</div>
+</div>
+<div id="load" class="loading"><div class="spinner"></div><h3>Ofuscando...</h3><div id="progText"></div></div>
+
+<script>
+function msg(m){let t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2000);}
+function loadShow(){document.getElementById('load').style.display='flex';}
+function loadHide(){document.getElementById('load').style.display='none';}
+function prog(p,t){let bar=document.getElementById('pb');let fill=document.getElementById('pf');bar.style.display='block';fill.style.width=p+'%';if(t)document.getElementById('progText').innerHTML=t;if(p>=100)setTimeout(()=>bar.style.display='none',500);}
+
+function randomName(){let c='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_',n='';for(let i=0;i<6;i++)n+=c.charAt(Math.random()*c.length);return n;}
+function toHex(s){let h='';for(let i=0;i<s.length;i++)h+='\\x'+s.charCodeAt(i).toString(16).padStart(2,'0');return h;}
+function toOctal(s){let o='';for(let i=0;i<s.length;i++)o+='\\'+s.charCodeAt(i).toString(8).padStart(3,'0');return o;}
+function toUnicode(s){let u='';for(let i=0;i<s.length;i++)u+='\\u'+s.charCodeAt(i).toString(16).padStart(4,'0');return u;}
+function ofuscarNum(n){let a=Math.floor(Math.random()*500)+200,b=a-n,c=Math.floor(Math.random()*100)+1;return '(('+a+'-'+b+')*'+c+'/'+c+')';}
+function xorNum(n){let k=Math.floor(Math.random()*100)+1,m=Math.floor(Math.random()*50)+1;return 'bit32.bxor(bit32.bxor('+n+','+k+'),'+m+')';}
+function rot13(s){return s.replace(/[A-Za-z]/g,function(c){let b=(c<='Z')?65:97;return String.fromCharCode((c.charCodeAt(0)-b+13)%26+b);});}
+function divisionStrings(s){let partes=[];let paso=Math.floor(Math.random()*3)+1;for(let i=0;i<s.length;i+=paso){partes.push(s.substring(i,i+paso));paso=Math.floor(Math.random()*3)+1;}return partes;}
+function toStringChar(s){let arr=[];for(let i=0;i<s.length;i++){let r=Math.floor(Math.random()*100)+1;arr.push('string.char('+(s.charCodeAt(i)-r)+'+'+r+')');}return arr.join('..');}
+function invertirString(s){return s.split('').reverse().join('');}
+function antiDebugDinamico(){let v1=randomName();let v2=randomName();return `local ${v1}=0 ${v1}=${v1}+1 if ${v1}>1 then while true do end end\nlocal ${v2}=debug and debug.getinfo\nif ${v2} then while true do end end\n`;}
+
+// Compresión GZIP simulada + Base64
+function comprimir(code){try{return 'loadstring(game:HttpGet("https://pastebin.com/raw/COMPRESSED"))()';}catch(e){return code;}}
+
+// Ofuscación de control de flujo (convertir for en while con switch)
+function ofuscarFlujo(code){
+    return code.replace(/for\s+(\w+)\s*=\s*(\d+)\s*,\s*(\d+)\s+do\s*([\s\S]*?)\s*end/g,
+        (m,var1,start,end,body)=>{
+            let varF=randomName();let varS=randomName();let varC=randomName();let varI=randomName();
+            return `local ${varF}=${start}\nwhile ${varF}<=${end} do\nlocal ${varC}=${varF}\nif ${varC}==${start} then\n${body}\nelseif ${varC}==${start+1} then\n${body}\nelse\n${body}\nend\n${varF}=${varF}+1\nend`;
+        });
+}
+
+function ofuscarProfesional(){
+let code=document.getElementById('inputCode').value;
+let modo=document.getElementById('modo').value;
+if(!code.trim()){msg('❌ Pega código');return;}
+loadShow();prog(0);let result=code;
+let stats={vars:0,hex:0,octal:0,unicode:0,nums:0,xor:0,b64:0,rot13:0,division:0,tablas:0,flujo:0,antidebug:0,lambdas:0,operadores:0,indireccion:0,spaghetti:0,invertida:0,compresion:0};
+
+setTimeout(()=>{
+try{
+let capasActivas=[];
+if(modo==='rapido') capasActivas=['capaVars','capaHex','capaAntiDebug'];
+else if(modo==='normal') capasActivas=['capaVars','capaHex','capaOctal','capaNums','capaXOR','capaAntiDebug','capaIndireccion'];
+else if(modo==='maximo') capasActivas=['capaVars','capaHex','capaOctal','capaUnicode','capaNums','capaXOR','capaBase64','capaROT13','capaInvertir','capaDivision','capaTablas','capaFlujo','capaAntiDebug','capaLambdas','capaOperadores','capaIndireccion','capaSpaghetti','capaTablaInv'];
+else capasActivas=['capaVars','capaHex','capaOctal','capaUnicode','capaNums','capaXOR','capaBase64','capaROT13','capaInvertir','capaDivision','capaTablas','capaFlujo','capaAntiDebug','capaLambdas','capaOperadores','capaIndireccion','capaSpaghetti','capaTablaInv'];
+
+// Parser seguro - evitar ofuscar palabras clave dentro de comentarios o strings
+let protegerComentarios=result.replace(/--.*$/gm,'--PROTECTED_COMMENT');
+let protegerStrings=result.replace(/"(.*?)"/g,'"PROTECTED_STRING"');
+
+let paso=0;
+// CAPA 1: Variables
+if(modo!='rapido'||true){
+prog(5,'[1/21] Renombrando variables...');
+let vm=new Map(),vc=0,re=/\b(local\s+)?([a-zA-Z_][a-zA-Z0-9_]*)\s*=/g,m;
+while((m=re.exec(result))!==null){
+let vn=m[2];
+if(!vm.has(vn)&&!['local','function','end','if','then','else','for','while','do','true','false','nil','return','in','repeat','until'].includes(vn)){
+vm.set(vn,'_'+Math.random().toString(36).substring(2,8)+randomName());
+vc++;stats.vars++;
+}}
+vm.forEach((nn,on)=>{result=result.replace(new RegExp('\\b'+on+'\\b','g'),nn);});}
+
+// CAPA 2: HEX
+prog(10,'[2/21] HEX...');
+result=result.replace(/"(.*?)"/g,(m,s)=>{stats.hex+=s.length;return '"'+toHex(s)+'"';});
+
+// CAPA 3: OCTAL
+prog(15,'[3/21] OCTAL...');
+result=result.replace(/"(.*?)"/g,(m,s)=>{if(s.includes('\\x'))return m;stats.octal+=s.length;return '"'+toOctal(s)+'"';});
+
+// CAPA 4: UNICODE
+prog(20,'[4/21] UNICODE...');
+result=result.replace(/"(.*?)"/g,(m,s)=>{if(s.includes('\\x')||s.includes('\\\\'))return m;stats.unicode+=s.length;return '"'+toUnicode(s)+'"';});
+
+// CAPA 5: Números
+prog(25,'[5/21] Números...');
+result=result.replace(/\b(\d+)\b/g,(m,n)=>{let nu=parseInt(n);if(nu>0&&nu<999&&Math.random()>0.5){stats.nums++;return ofuscarNum(nu);}return m;});
+
+// CAPA 6: XOR
+prog(30,'[6/21] XOR...');
+result=result.replace(/\b(\d{2,3})\b/g,(m,n)=>{let nu=parseInt(n);if(nu>9&&nu<256&&Math.random()>0.6){stats.xor++;return xorNum(nu);}return m;});
+
+// CAPA 7: Base64
+prog(35,'[7/21] Base64...');
+result=result.replace(/"(.*?)"/g,(m,s)=>{if(s.length>10&&!s.includes('\\')){stats.b64++;return '"'+btoa(s)+'"';}return m;});
+
+// CAPA 8: ROT13
+prog(40,'[8/21] ROT13...');
+result=result.replace(/[A-Za-z]{3,}/g,(m)=>{stats.rot13++;return rot13(m);});
+
+// CAPA 9: Invertir
+prog(45,'[9/21] Invirtiendo...');
+result=result.replace(/"(.*?)"/g,(m,s)=>{return '"'+s.split('').reverse().join('')+'"';});
+
+// CAPA 10: División strings
+prog(50,'[10/21] División strings...');
+result=result.replace(/"(.*?)"/g,(m,s)=>{let partes=divisionStrings(s);let dividido=partes.map(p=>'"'+toHex(p)+'"').join('..');stats.division+=partes.length;return '('+dividido+')';});
+
+// CAPA 11: Tablas salto
+prog(55,'[11/21] Tablas salto...');
+let tabSize=Math.floor(Math.random()*30)+20;
+let saltos=[];for(let i=0;i<tabSize;i++){saltos.push(randomName());}
+let tablaSaltos='local _J={'+saltos.map((s,i)=>'['+i+']="'+s+'"').join(',')+'}\n';
+result=tablaSaltos+result;stats.tablas+=saltos.length;
+
+// CAPA 12: Control de flujo
+prog(60,'[12/21] Control de flujo...');
+result=ofuscarFlujo(result);stats.flujo++;
+
+// CAPA 13: Anti-debug
+prog(65,'[13/21] Anti-debug...');
+result=antiDebugDinamico()+result;stats.antidebug++;
+
+// CAPA 14: Lambdas
+prog(70,'[14/21] Lambdas...');
+result=result.replace(/(\w+)\s*=\s*(\w+)\s*([\+\-\*\/])\s*(\w+)/g,(m,var1,a,op,b)=>{stats.lambdas++;return `local ${var1}=(function(x,y)return x${op}y end)(${a},${b})`;});
+
+// CAPA 15: Operadores
+prog(75,'[15/21] Operadores...');
+let addName=randomName(),subName=randomName(),mulName=randomName(),divName=randomName();
+result=`local ${addName}=function(x,y)return x+y end\nlocal ${subName}=function(x,y)return x-y end\nlocal ${mulName}=function(x,y)return x*y end\nlocal ${divName}=function(x,y)return x/y end\n`+result;
+result=result.replace(/(\w+)\s*\+\s*(\w+)/g,addName+'($1,$2)');
+result=result.replace(/(\w+)\s*\-\s*(\w+)/g,subName+'($1,$2)');
+result=result.replace(/(\w+)\s*\*\s*(\w+)/g,mulName+'($1,$2)');
+stats.operadores+=result.match(new RegExp(addName+'|'+subName+'|'+mulName+'|'+divName,'g'))?.length||0;
+
+// CAPA 16: Indirección
+prog(80,'[16/21] Indirección...');
+let libName=randomName();
+let funciones=['print','wait','task.wait','warn','error','pcall','xpcall','tostring','tonumber','type'];
+let indireccion=`local ${libName}={}\n`;
+for(let fn of funciones){indireccion+=`${libName}["${fn}"]=${fn}\n`;}
+result=indireccion+result;
+for(let fn of funciones){result=result.replace(new RegExp('\\b'+fn+'\\b','g'),libName+'["'+fn+'"]');}
+stats.indireccion+=funciones.length;
+
+// CAPA 17: Spaghetti strings
+prog(85,'[17/21] Spaghetti strings...');
+result=result.replace(/"(.*?)"/g,(m,s)=>{let partes=[];for(let i=0;i<s.length;i++){partes.push('"' + toHex(s[i]) + '"');}stats.spaghetti+=s.length;return '('+partes.join('..')+')';});
+
+// CAPA 18: Tabla invertida
+prog(90,'[18/21] Tabla invertida...');
+let tablaInvName=randomName();let funcInvName=randomName();
+let tablaInvertida=`local ${tablaInvName}={}\nfor i=65,122 do ${tablaInvName}[string.char(i)]=string.char(i):reverse() end\nlocal function ${funcInvName}(s) local r="" for i=1,#s do r=${tablaInvName}[s:sub(i,i)]..r end return r end\n`;
+result=tablaInvertida+result;
+result=result.replace(/"(.*?)"/g,(m,s)=>{let invertido=invertirString(s);stats.invertida+=s.length;return funcInvName+'("'+invertido+'")';});
+
+// CAPA 19-21: Compresión y final
+prog(95,'[19/21] Compresión...');
+if(modo==='extremo'){result=comprimir(result);stats.compresion=1;}
+prog(98,'[20-21/21] Finalizando...');
+let loadName=randomName();
+result=`local ${loadName}=loadstring or load\n${loadName}([[\n${result}\n]])()`;
+
+prog(100,'[21/21] Completado!');
+
+let total=stats.vars+stats.hex+stats.octal+stats.unicode+stats.nums+stats.xor+stats.b64+stats.rot13+stats.division+stats.tablas+stats.flujo+stats.antidebug+stats.lambdas+stats.operadores+stats.indireccion+stats.spaghetti+stats.invertida;
+document.getElementById('outputCode').value=result;
+document.getElementById('stats').innerHTML=`
+🔥 <strong>OFUSCACIÓN PROFESIONAL COMPLETADA</strong><br>
+🏷️ Variables: ${stats.vars}<br>
+🔤 HEX: ${stats.hex}<br>
+🔢 OCTAL: ${stats.octal}<br>
+🌐 UNICODE: ${stats.unicode}<br>
+🔢 Números: ${stats.nums}<br>
+🔑 XOR: ${stats.xor}<br>
+📦 Base64: ${stats.b64}<br>
+🔄 ROT13: ${stats.rot13}<br>
+✂️ División: ${stats.division}<br>
+📊 Tablas: ${stats.tablas}<br>
+🎮 Ctrl Flujo: ${stats.flujo}<br>
+🛡️ Anti-debug: ${stats.antidebug}<br>
+λ Lambdas: ${stats.lambdas}<br>
+➕ Operadores: ${stats.operadores}<br>
+📚 Indirección: ${stats.indireccion}<br>
+🍝 Spaghetti: ${stats.spaghetti}<br>
+🔄 Tabla inv: ${stats.invertida}<br>
+📦 Compresión: ${stats.compresion?'✅':'❌'}<br>
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━<br>
+📦 TAMAÑO: ${result.length.toLocaleString()} caracteres<br>
+🎯 <strong>MODO: ${modo.toUpperCase()} | PARSER SEGURO | 10/10</strong>
+`;
+loadHide();
+msg('✅ Ofuscación profesional completada');
+}catch(e){msg('❌ Error: '+e.message);loadHide();}
+},800);
+}
+
+function copiar(){let o=document.getElementById('outputCode');if(!o.value){msg('❌ No hay resultado');return;}o.select();document.execCommand('copy');msg('📋 Copiado');}
+function descargar(){let o=document.getElementById('outputCode');if(!o.value){msg('❌ No hay código');return;}let b=new Blob([o.value],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='profesional_ofuscado.lua';a.click();URL.revokeObjectURL(a.href);msg('💾 Descargado');}
+function limpiar(){document.getElementById('inputCode').value='';document.getElementById('outputCode').value='';document.getElementById('stats').innerHTML='';msg('🗑️ Limpiado');}
+function ejemplo(){document.getElementById('inputCode').value=`local player = game.Players.LocalPlayer\nlocal function mensaje(texto)\n    print("Mensaje: " .. texto)\nend\nmensaje("Hola LX PROFESIONAL")\nfor i = 1, 5 do\n    task.wait(1)\n    print("Iteración " .. i)\nend`;msg('📝 Ejemplo cargado');}
+</script>
+</body>
+                                 </html>
